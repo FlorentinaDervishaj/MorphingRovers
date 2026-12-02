@@ -4,5 +4,8 @@ __pycache__/
 .idea/
 .vscode/
 results/**/*.npy
+!results/**/best_rover.npy
 checkpoints/
 *.pkl
+submission.json
+submission_helper.py
