@@ -19,7 +19,6 @@ _evaluate = None
 
 
 def _init_worker():
-    """Ekzekutohet nje here ne çdo worker."""
     global _evaluate
     try:
         import torch

@@ -30,7 +30,6 @@ PHASES = {
 
 
 def read_log(path):
-    """Kthen (vleresimet, me_i_miri_ne_30) nga log.csv i nje run-i."""
     evals, best = [], []
     with open(path, newline="") as f:
         for row in csv.DictReader(f):
@@ -88,7 +87,6 @@ def plot_masks(run_dir):
 
 
 def plot_mask_change(run_dir):
-    """Rreshti 1: maskat e shembullit. Rreshti 2: maskat e evoluara. Rreshti 3: ndryshimi."""
     path = os.path.join(run_dir, "best_rover.npy")
     if not (os.path.exists(path) and os.path.exists(EXAMPLE_ROVER)):
         return
