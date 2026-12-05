@@ -1,0 +1,17 @@
+[
+  {
+    "rover": "rover-i shembull (ESA)",
+    "fitness_30": 7.984409175820925,
+    "reached": 0
+  },
+  {
+    "rover": "results/output_s2/best_rover.npy",
+    "fitness_30": 4.289489765206031,
+    "reached": 7
+  },
+  {
+    "rover": "results/hidden_s2/best_rover.npy",
+    "fitness_30": 4.207569136934014,
+    "reached": 9
+  }
+]
