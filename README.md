@@ -48,26 +48,26 @@ py experiments/run_masks.py --scenarios all --seed 1 --workers 5 --out results/m
 # Faza 2: maskat + shtresa e daljes, duke filluar nga rover-i më i mirë i fazës 1
 py experiments/run_masks.py --free masks+output --start results/masks_all_s2/best_rover.npy --scenarios all --seed 1 --workers 5 --out results/output_s1
 
-# Faza 3: + shtresa e fshehur (sep-CMA)
-py experiments/run_masks.py --free masks+output+hidden --diagonal --sigma 0.2 --start results/output_s2/best_rover.npy --scenarios all --seed 1 --max-evals 200 --workers 5 --out results/hidden_s1_small
+# Faza 3: + shtresa e fshehur (sep-CMA), duke filluar nga rover-i më i mirë i fazës 2
+py experiments/run_masks.py --free masks+output+hidden --diagonal --sigma 0.2 --start results/output_s2/best_rover.npy --scenarios all --seed 2 --max-evals 400 --workers 5 --out results/hidden_s2
 
 # Krahasimi dhe figurat
-py experiments/validate.py results/output_s2/best_rover.npy
+py experiments/validate.py results/output_s2/best_rover.npy results/hidden_s2/best_rover.npy
 py analysis/plots.py
 py analysis/trajectories.py results/output_s2/best_rover.npy
 ```
 
 ## Rezultatet
-Të gjitha të vlerësuara në të njëjtin kompjuter, në 30 skenarë, me 3 seed-e për fazë.
+Të gjitha të vlerësuara në të njëjtin kompjuter, në 30 skenarë. Fazat 1 dhe 2 me 3 seed-e secila.
 
 | Rover | Vlera të optimizuara | Fitness | Mostra të arritura | Ndryshimi |
 |---|---|---|---|---|
 | Rover-i shembull i ESA-s | – | 7.984 | 0/30 | – |
 | Faza 1: maskat | 484 | 7.029 ± 0.092 | 1–2 | −12.0% |
 | Faza 2: maskat + shtresa e daljes | 566 | **4.446 ± 0.167** | **7–11** | **−44.3%** |
-| Faza 3: + shtresa e fshehur | 3 806 | pa përmirësim | – | – |
+| Faza 3: + shtresa e fshehur (1 run) | 3 806 | 4.208 | 9/30 | −47.3% |
 
-Rover-i më i mirë: **4.290**, 7/30 mostra (faza 2, seed 2).
+Rover-i më i mirë: **4.208**, 9/30 mostra (faza 3, seed 2, duke filluar nga më i miri i fazës 2).
 
 ![Konvergjenca](figures/convergence.png)
 
@@ -79,9 +79,9 @@ Rover-i më i mirë: **4.290**, 7/30 mostra (faza 2, seed 2).
 - **Fitimet më të mëdha erdhën nga skenarët e shkurtër.** P.sh. Harta 4, Skenari 5: 36.6 → 2.1.
 - **Kërkimi në 6 skenarë çon në overfitting:** rezultat më i mirë në 6 dhe më i keq në 30.
   Prandaj çdo rover vlerësohet në të 30 skenarët.
-- **Faza 3 nuk solli përmirësim në provat e shkurtra** (σ = 0.2, 113 vlerësime; σ = 1.0, 197 vlerësime në Colab).
-  Edhe ndryshimet e vogla të rrjetit japin rreth 4.55 kundrejt 4.29, gjë që tregon një peizazh të ashpër
-  të fitness-it. Kjo nuk provon që shtresa e fshehur nuk mund të ndihmojë me buxhet më të madh.
+- **Faza 3 dha një përmirësim të vogël:** provat e shkurtra (113 dhe 197 vlerësime) nuk gjetën asgjë më të mirë,
+  por një run i plotë (421 vlerësime) e uli rezultatin nga 4.29 në 4.21. Përmirësimi u gjet herët dhe
+  pastaj kërkimi ngeci, gjë që tregon një peizazh të ashpër. Me një seed të vetëm, ky rezultat duhet konfirmuar.
 - **Platforma ka rëndësi:** i njëjti rover jep 7.979 në Colab dhe 7.984 në Windows,
   prandaj të gjitha krahasimet bëhen në të njëjtin kompjuter.
 
@@ -89,7 +89,7 @@ Rover-i më i mirë: **4.290**, 7/30 mostra (faza 2, seed 2).
 *Rreshti i parë: maskat e shembullit; i dyti: maskat e evoluara; i treti: ndryshimi (3–5%).*
 
 ![Trajektoret](figures/trajectories_output_s2.png)
-*Gri: rover-i shembull; e kuqe: rover-i më i mirë. ✓ = mostra u arrit.*
+*Gri: rover-i shembull; e kuqe: rover-i i fazës 2. ✓ = mostra u arrit.*
 
 ## Burimet
 Simulatori, hartat dhe rover-i shembull janë të ESA Advanced Concepts Team
