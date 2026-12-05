@@ -1,0 +1,188 @@
+{
+  "best_fitness_search": 4.207569136934014,
+  "full_fitness_30": 4.207569136934014,
+  "reached_30": 9,
+  "n_evals": 421,
+  "scenarios": [
+    {
+      "map": 1,
+      "scenario": 1,
+      "fitness": 2.8944849967956543,
+      "reached": true
+    },
+    {
+      "map": 1,
+      "scenario": 2,
+      "fitness": 5.261783727435443,
+      "reached": false
+    },
+    {
+      "map": 1,
+      "scenario": 3,
+      "fitness": 2.980316284449451,
+      "reached": false
+    },
+    {
+      "map": 1,
+      "scenario": 4,
+      "fitness": 2.656070865767038,
+      "reached": false
+    },
+    {
+      "map": 1,
+      "scenario": 5,
+      "fitness": 1.908286690711975,
+      "reached": true
+    },
+    {
+      "map": 2,
+      "scenario": 1,
+      "fitness": 2.803245082265164,
+      "reached": false
+    },
+    {
+      "map": 2,
+      "scenario": 2,
+      "fitness": 7.510053674135207,
+      "reached": false
+    },
+    {
+      "map": 2,
+      "scenario": 3,
+      "fitness": 2.800427790214646,
+      "reached": false
+    },
+    {
+      "map": 2,
+      "scenario": 4,
+      "fitness": 3.24237047961779,
+      "reached": false
+    },
+    {
+      "map": 2,
+      "scenario": 5,
+      "fitness": 3.0859715938568115,
+      "reached": true
+    },
+    {
+      "map": 3,
+      "scenario": 1,
+      "fitness": 3.3895003451702266,
+      "reached": false
+    },
+    {
+      "map": 3,
+      "scenario": 2,
+      "fitness": 9.618138008287502,
+      "reached": false
+    },
+    {
+      "map": 3,
+      "scenario": 3,
+      "fitness": 2.894466102752716,
+      "reached": false
+    },
+    {
+      "map": 3,
+      "scenario": 4,
+      "fitness": 4.158627568325141,
+      "reached": false
+    },
+    {
+      "map": 3,
+      "scenario": 5,
+      "fitness": 16.3399058507963,
+      "reached": false
+    },
+    {
+      "map": 4,
+      "scenario": 1,
+      "fitness": 4.591828486593158,
+      "reached": false
+    },
+    {
+      "map": 4,
+      "scenario": 2,
+      "fitness": 6.512010097503662,
+      "reached": true
+    },
+    {
+      "map": 4,
+      "scenario": 3,
+      "fitness": 4.0061698284873515,
+      "reached": false
+    },
+    {
+      "map": 4,
+      "scenario": 4,
+      "fitness": 3.031496286392212,
+      "reached": true
+    },
+    {
+      "map": 4,
+      "scenario": 5,
+      "fitness": 2.08426570892334,
+      "reached": true
+    },
+    {
+      "map": 5,
+      "scenario": 1,
+      "fitness": 3.439275346347223,
+      "reached": false
+    },
+    {
+      "map": 5,
+      "scenario": 2,
+      "fitness": 5.971312121630561,
+      "reached": false
+    },
+    {
+      "map": 5,
+      "scenario": 3,
+      "fitness": 4.853761252025656,
+      "reached": false
+    },
+    {
+      "map": 5,
+      "scenario": 4,
+      "fitness": 5.1822483582594145,
+      "reached": false
+    },
+    {
+      "map": 5,
+      "scenario": 5,
+      "fitness": 3.6780455107011676,
+      "reached": false
+    },
+    {
+      "map": 6,
+      "scenario": 1,
+      "fitness": 3.4074709866362483,
+      "reached": false
+    },
+    {
+      "map": 6,
+      "scenario": 2,
+      "fitness": 2.2215468883514404,
+      "reached": true
+    },
+    {
+      "map": 6,
+      "scenario": 3,
+      "fitness": 1.6098850965499878,
+      "reached": true
+    },
+    {
+      "map": 6,
+      "scenario": 4,
+      "fitness": 1.216464877128601,
+      "reached": true
+    },
+    {
+      "map": 6,
+      "scenario": 5,
+      "fitness": 2.8776442019093196,
+      "reached": false
+    }
+  ]
+}
