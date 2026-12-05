@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .idea/
 .vscode/
+/validation.json
 results/**/*.npy
 !results/**/best_rover.npy
 checkpoints/
