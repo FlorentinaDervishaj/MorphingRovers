@@ -91,6 +91,38 @@ Rover-i më i mirë: **4.208**, 9/30 mostra (faza 3, seed 2, duke filluar nga m�
 ![Trajektoret](figures/trajectories_output_s2.png)
 *Gri: rover-i shembull; e kuqe: rover-i i fazës 2. ✓ = mostra u arrit.*
 
+## Kompleksiteti
+Shënimet: S = 30 skenarë, T ≤ 500 hapa simulimi, W ≈ 18 600 pesha të rrjetit,
+n = numri i vlerave që optimizohen (484 / 566 / 3 806), λ = madhësia e popullatës, p = procese paralele.
+
+Një vlerësim i fitness-it simulon 30 skenarë, me një kalim të rrjetit për çdo hap: **O(S · T · W)**.
+Kjo pjesë dominon gjithçka tjetër.
+
+| Pjesa | Koha | Hapësira |
+|---|---|---|
+| Një vlerësim (30 skenarë) | O(S·T·W) | O(W) |
+| Një iterim i CMA-ES | λ vlerësime: O(λ·S·T·W / p) + O(λ·n²) për kampionimin | O(n²) |
+| Një iterim i sep-CMA (faza 3) | O(λ·S·T·W / p) + O(λ·n) | O(n) |
+| Paralelizmi | koha e vlerësimeve pjesëtohet me p (p = 5) | p kopje të modelit |
+
+- **Pse sep-CMA në fazën 3:** me n = 3 806, matrica e plotë e kovariancës do të kishte
+  3 806² ≈ 14.5 milion vlera dhe një dekompozim O(n³). sep-CMA mban vetëm diagonalen: O(n).
+- **Madhësia e popullatës** rritet ngadalë me n (λ = 4 + ⌊3 ln n⌋): 22, 23 dhe 28 për tri fazat,
+  kështu që kostoja e një iterimi mbetet afërsisht e njëjtë edhe kur n rritet 8 herë.
+- **Kërkimi në 6 skenarë** e ul koston e vlerësimit 5 herë (S = 6), por çon në overfitting (shih më lart).
+- Optimizimi nuk ka garanci se sa vlerësime duhen për një cilësi të caktuar, prandaj matet me buxhet vlerësimesh.
+
+## Ide të provuara dhe të refuzuara
+| Ideja | Rezultati | Përfundimi |
+|---|---|---|
+| Kërkimi në 6 skenarë (një për hartë) | më mirë në 6, më keq në 30 | overfitting, prandaj kërkimi bëhet në të 30 |
+| Faza 3 me buxhet të shkurtër (113 dhe 197 vlerësime) | asnjë përmirësim mbi 4.29 | buxheti ishte shumë i vogël |
+| Rafinim pas fazës 3 (σ = 0.3 dhe 0.5, rreth 740 vlerësime) | asnjë përmirësim mbi 4.208 | kërkimi ka ngecur në një optimum lokal |
+| Vetëm maskat (faza 1) | 7.029 | kufiri është te drejtimi i rover-it, jo te maskat |
+
+Rezultatet negative tregojnë që rreth **4.21** CMA-ES ngec. Një hap i mëtejshëm do të ishte
+një algoritëm me një pikë, p.sh. (1+1)-ES, ose ndarja e problemit sipas skenarëve.
+
 ## Burimet
 Simulatori, hartat dhe rover-i shembull janë të ESA Advanced Concepts Team
 (https://github.com/esa/SpOC2). Shih `ATTRIBUTION.md`.
