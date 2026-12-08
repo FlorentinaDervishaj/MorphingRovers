@@ -1,0 +1,18 @@
+{
+  "free": "masks+output",
+  "diagonal": false,
+  "start": "results/hidden_s2/best_rover.npy",
+  "init": "example",
+  "seed": 5,
+  "sigma": 0.3,
+  "popsize": 23,
+  "scenarios": "all",
+  "max_evals": 400,
+  "workers": 5,
+  "out": "results/refine_s1",
+  "n_free": 566,
+  "step_masks": 0.10491083046172796,
+  "step_last_block": 0.23390801053180765,
+  "start_fitness_search": 4.207569136934014,
+  "start_fitness_30": 4.207569136934014
+}
